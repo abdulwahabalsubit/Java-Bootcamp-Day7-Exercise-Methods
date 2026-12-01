@@ -61,7 +61,7 @@ public double getsmallerNumber(double num1, double num2, double num3) {
     if (num1 < num2 && num1 < num3)
         currentValue = num1;
     else if (num2 < num1 && num2 < num3)
-        currentValue = num3;
+        currentValue = num2;
     else if (num3 < num1 && num3 < num2)
         currentValue = num3;
     return currentValue;
@@ -83,10 +83,11 @@ public String checkNumber(int number) {
 
 public String checkRuleEmail(String password) {
     String isValid = "";
-    boolean passwordrule = false;
-    passwordrule = checkLengthPassword(password);
-    passwordrule = checkconsistsOnlyLettersAndDigits(password);
-    passwordrule = checkContainAtLeastTwoDigits(password);
+    boolean passwordrule ;
+
+    passwordrule = checkLengthPassword(password) &&
+            checkconsistsOnlyLettersAndDigits(password) &&
+            checkContainAtLeastTwoDigits(password);
 
     if (passwordrule)
         return "Password is valid: " + password;
